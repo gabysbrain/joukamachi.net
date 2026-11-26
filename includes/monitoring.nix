@@ -34,8 +34,10 @@
       };
       outputs = {
         influxdb = {
-          urls = [ "http://db.joukamachi.net:8086" ];
-          database = "telegraf";
+          urls = [ "http://peach.joukamachi.net:8428" ];
+          database = "victoriametrics";
+          exclude_retention_policy_tag = true;
+          content_encoding = "gzip";
         };
       };
     };
