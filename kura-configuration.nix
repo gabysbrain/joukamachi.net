@@ -13,6 +13,7 @@
 {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
+    ./includes/server.nix
     ./includes/deploy.nix
     ./includes/monitoring.nix
 
