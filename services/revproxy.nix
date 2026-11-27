@@ -61,7 +61,7 @@
       enableACME = true;
       acmeRoot = null;
       locations."/" = {
-        proxyPass = "http://localhost:2342";
+        proxyPass = "http://peach.joukamachi.net:2342";
         # needed for websockets
         extraConfig = ''
           proxy_set_header Upgrade ''$http_upgrade;
