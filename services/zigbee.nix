@@ -56,4 +56,10 @@
       };
     };
   };
+
+  services.caddy = {
+    virtualHosts."zigbee.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:8080
+    '';
+  };
 }

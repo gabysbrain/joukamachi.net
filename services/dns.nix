@@ -37,7 +37,7 @@ let
     "syncthing" = hosts.kura;
     "taskserver" = hosts.kura;
     "ttw.music" = hosts.kura;
-    "zigbee" = hosts.kura;
+    "zigbee" = hosts.bananacreme;
 
     "redis" = hosts.pumpkin;
 
