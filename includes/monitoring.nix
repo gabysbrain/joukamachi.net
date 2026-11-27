@@ -34,7 +34,7 @@
       };
       outputs = {
         influxdb = {
-          urls = [ "http://peach.joukamachi.net:8428" ];
+          urls = [ "https://metrics.joukamachi.net" ];
           database = "victoriametrics";
           exclude_retention_policy_tag = true;
           content_encoding = "gzip";
