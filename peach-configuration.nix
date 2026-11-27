@@ -10,7 +10,7 @@
     ./includes/monitoring.nix
 
     # services to put here
-    ./services/monitoring-vic_metrics.nix
+    ./services/monitoring.nix
   ];
 
   networking.hostName = "peach";

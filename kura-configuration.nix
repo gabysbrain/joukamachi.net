@@ -25,7 +25,6 @@
     ./services/chat.nix
     ./services/code.nix
     ./services/actions_runner.nix
-    ./services/monitoring.nix
     ./services/loki.nix
     ./services/mopidy.nix
     ./services/revproxy.nix

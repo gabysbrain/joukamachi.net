@@ -31,16 +31,12 @@ in
     settings.security.secret_key = "$__file{${config.age.secrets.grafana-secret.path}}";
   };
 
-  # influxdb for timeseries data
-  services.influxdb = {
+  # metrics data storage
+  services.victoriametrics = {
     enable = true;
-    dataDir = "/db/influxdb";
-    #settings = {
-    #http-bind-address = "0.0.0.0:8088";
-    #};
   };
-
-  networking.firewall.allowedTCPPorts = [ 8086 ];
+  
+  networking.firewall.allowedTCPPorts = [ 8086 8428 ];
 
   services.telegraf = {
     extraConfig = {
@@ -120,17 +116,4 @@ in
   # need the snmp stuff for snmp translating
   systemd.services.telegraf.path = [ pkgs.net-snmp ];
 
-  age.secrets.restic = {
-    file = ../secrets/restic.age;
-    owner = "restic";
-    group = "restic";
-  };
-
-  services.restic-exporter = {
-    enable = true;
-    repoUrl = config.services.restic.server.dataDir;
-    repoPasswordFile = config.age.secrets.restic.path;
-
-    refreshInterval = 3 * 60 * 60; # 3 hours
-  };
 }
