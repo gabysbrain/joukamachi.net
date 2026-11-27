@@ -116,17 +116,4 @@ in
   # need the snmp stuff for snmp translating
   systemd.services.telegraf.path = [ pkgs.net-snmp ];
 
-  age.secrets.restic = {
-    file = ../secrets/restic.age;
-    owner = "restic";
-    group = "restic";
-  };
-
-  services.restic-exporter = {
-    enable = true;
-    repoUrl = config.services.restic.server.dataDir;
-    repoPasswordFile = config.age.secrets.restic.path;
-
-    refreshInterval = 3 * 60 * 60; # 3 hours
-  };
 }

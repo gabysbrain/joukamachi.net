@@ -5,6 +5,10 @@
 }:
 
 {
+  imports = [
+    ../pkgs/restic-exporter-service.nix
+  ];
+
   services.restic.server = {
     enable = true;
     dataDir = "/backup";
@@ -56,6 +60,33 @@
     timerConfig = {
       OnCalendar = "4:05:00";
       Unit = "restic-offsite.service";
+    };
+  };
+
+  # restic metrics
+  age.secrets.restic = {
+    file = ../secrets/restic.age;
+    owner = "restic";
+    group = "restic";
+  };
+
+  services.restic-exporter = {
+    enable = true;
+    repoUrl = config.services.restic.server.dataDir;
+    repoPasswordFile = config.age.secrets.restic.path;
+
+    refreshInterval = 3 * 60 * 60; # 3 hours
+  };
+
+  services.telegraf = {
+    extraConfig = {
+      inputs = {
+        prometheus = {
+          urls = [
+            "http://localhost:${toString config.services.restic-exporter.port}"
+          ];
+        };
+      };
     };
   };
 }
