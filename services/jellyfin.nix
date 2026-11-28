@@ -16,4 +16,10 @@
       rocmPackages.clr
     ];
   };
+
+  services.caddy = {
+    virtualHosts."media.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:8096
+    '';
+  };
 }
