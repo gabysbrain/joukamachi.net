@@ -18,8 +18,9 @@
     '';
 
     package = pkgs.caddy.withPlugins {
-      plugins = [ "github.com/caddy-dns/digitalocean@v0.0.0-20250606074528-04bde2867106" ];
-      hash = "sha256-y+6m4qGH4LBcFTU+w8ktYR8OxL/BfRcmm675c31MGKg=";
+      plugins = [ "github.com/faekiva/digitalocean@v0.0.0-20260330223359-536454ff4206" ];
+      #plugins = [ "github.com/caddy-dns/digitalocean@v0.0.0-20250606074528-04bde2867106" ];
+      hash = "sha256-jNyzX4evb4jdEX4fXXaz7PLUuQ/wDTzeKul934zspE8=";
     };
   };
 }
