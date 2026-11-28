@@ -135,16 +135,6 @@
       };
     };
 
-    virtualHosts."photos.joukamachi.net" = {
-      enableACME = true;
-      forceSSL = true;
-      acmeRoot = null;
-      locations."/" = {
-        proxyPass = "http://[::1]:${toString config.services.immich.port}";
-        proxyWebsockets = true;
-      };
-    };
-
     virtualHosts."snapserver.joukamachi.net" = {
       enableACME = true;
       forceSSL = true;
