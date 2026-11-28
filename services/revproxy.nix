@@ -44,18 +44,6 @@
       };
     };
 
-    virtualHosts."backup.joukamachi.net" = {
-      forceSSL = true;
-      enableACME = true;
-      acmeRoot = null;
-      locations."/" = {
-        proxyPass = "http://localhost:8000";
-      };
-      extraConfig = ''
-        client_max_body_size 32M;
-      '';
-    };
-
     virtualHosts."cachix.joukamachi.net" = {
       enableACME = true;
       forceSSL = true;
