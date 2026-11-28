@@ -225,4 +225,14 @@ in
     config.services.portunus.port
     9091
   ];
+
+  services.caddy = {
+    virtualHosts."auth.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:9091
+    '';
+
+    virtualHosts."ldap.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:17170
+    '';
+  };
 }
