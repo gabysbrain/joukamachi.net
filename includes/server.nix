@@ -23,4 +23,10 @@
       hash = "sha256-jNyzX4evb4jdEX4fXXaz7PLUuQ/wDTzeKul934zspE8=";
     };
   };
+
+  networking.firewall.allowedTCPPorts = [
+    80
+    443
+  ];
+
 }
