@@ -5,9 +5,15 @@ let
 
   kura = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIYir4CQI59VWm2Jxbk2FiIkwIPDhMq6zG0Z6XDLBjqx";
   apple = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBRmE1oaXmEd/7j0MqUOTnzZCOF+iCcwqnWTP0nkwY2a";
+  bananacreme = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILmTaURFJr7UtucFy+cv+yBgVFWa7gWgIebz6Ahc6LlV";
+  peach = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAg3vIVv1pr7QlegvnzWDIrxz5t/m/esI8CFdttXJ2Yb";
+  pumpkin = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP/P/Q/RziiQ5qydCFAufVFL4CecZdou2Ohxg7/IkCiJ";
   servers = [
     kura
     apple
+    bananacreme
+    peach
+    pumpkin
   ];
 
   #backup = [ philadelphia katana util ];
@@ -34,5 +40,5 @@ in
   "authelia-storage-key.age".publicKeys = me ++ [ apple ];
   "authelia-session-secret.age".publicKeys = me ++ [ apple ];
   "syncthing-gui-pw.age".publicKeys = me ++ [ kura ];
-  "grafana-secret.age".publicKeys = me ++ [ kura ];
+  "grafana-secret.age".publicKeys = me ++ [ peach ];
 }

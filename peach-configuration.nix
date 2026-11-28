@@ -10,9 +10,16 @@
     ./includes/monitoring.nix
 
     # services to put here
+    ./services/monitoring.nix
   ];
 
   networking.hostName = "peach";
+
+  fileSystems."/var/lib/private/victoriametrics" = {
+    device = "/dev/disk/by-label/data";
+    fsType = "ext4";
+  };
+
 
   # Packages
   environment.systemPackages = with pkgs; [

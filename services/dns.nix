@@ -30,6 +30,7 @@ let
     "grocy" = hosts.kura;
     "ldap" = hosts.kura;
     "media" = hosts.kura;
+    "metrics" = hosts.kura;
     "monitor" = hosts.kura;
     "photos" = hosts.kura;
     "snapserver" = hosts.kura;
