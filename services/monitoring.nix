@@ -116,4 +116,13 @@ in
   # need the snmp stuff for snmp translating
   systemd.services.telegraf.path = [ pkgs.net-snmp ];
 
+  services.caddy = {
+    virtualHosts."metrics.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:8428
+    '';
+    virtualHosts."monitor.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:2342
+    '';
+  };
+
 }

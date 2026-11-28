@@ -56,34 +56,6 @@
       '';
     };
 
-    virtualHosts."metrics.joukamachi.net" = {
-      forceSSL = true;
-      enableACME = true;
-      acmeRoot = null;
-      locations."/" = {
-        proxyPass = "http://peach.joukamachi.net:8428";
-        # needed for websockets
-        extraConfig = ''
-          proxy_set_header Upgrade ''$http_upgrade;
-          proxy_set_header Connection ''$http_connection;
-        '';
-      };
-    };
-
-    virtualHosts."monitor.joukamachi.net" = {
-      forceSSL = true;
-      enableACME = true;
-      acmeRoot = null;
-      locations."/" = {
-        proxyPass = "http://peach.joukamachi.net:2342";
-        # needed for websockets
-        extraConfig = ''
-          proxy_set_header Upgrade ''$http_upgrade;
-          proxy_set_header Connection ''$http_connection;
-        '';
-      };
-    };
-
     virtualHosts."cachix.joukamachi.net" = {
       enableACME = true;
       forceSSL = true;
