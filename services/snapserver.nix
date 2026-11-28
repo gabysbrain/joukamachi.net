@@ -23,6 +23,12 @@
     openFirewall = true;
   };
 
+  services.caddy = {
+    virtualHosts."snapserver.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:1780
+    '';
+  };
+
   /*
     systemd.user.services.snapcast-sink = {
       wantedBy = [

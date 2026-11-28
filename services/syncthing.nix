@@ -17,4 +17,12 @@
     overrideDevices = false;
     overrideFolders = false;
   };
+
+  services.caddy = {
+    virtualHosts."syncthing.joukamachi.net".extraConfig = ''
+      reverse_proxy http://${config.services.syncthing.guiAddress} {
+        header_up Host {upstream_hostport}
+      }
+    '';
+  };
 }

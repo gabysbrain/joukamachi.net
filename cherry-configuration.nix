@@ -6,6 +6,7 @@
 {
   imports = [
     ./includes/rpi4.nix
+    ./includes/server.nix
     ./includes/deploy.nix
     ./includes/monitoring.nix
 

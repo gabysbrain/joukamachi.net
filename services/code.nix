@@ -26,4 +26,11 @@
       DOMAIN = "code.joukamachi.net";
     };
   };
+
+  services.caddy = {
+    virtualHosts."code.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:3001
+    '';
+  };
+
 }

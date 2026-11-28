@@ -89,4 +89,13 @@
       };
     };
   };
+
+  services.caddy = {
+    virtualHosts."backup.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:8000
+      request_body {
+        max_size 32MB
+      }
+    '';
+  };
 }

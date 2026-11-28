@@ -105,8 +105,8 @@ in
     };
     seedPath = config.age.secrets.portunus-seedfile.path;
   };
-  systemd.services.portunus.environment.PORTUNUS_SERVER_HTTP_LISTEN =
-    pkgs.lib.mkForce "[::]:${toString config.services.portunus.port}";
+  #systemd.services.portunus.environment.PORTUNUS_SERVER_HTTP_LISTEN =
+    #pkgs.lib.mkForce "[::]:${toString config.services.portunus.port}";
 
   age.secrets.authelia-jwt-secret = {
     file = ../secrets/authelia-jwt-secret.age;
@@ -155,7 +155,7 @@ in
       default_2fa_method = "totp";
       log.level = "debug";
       server.disable_healthcheck = true;
-      server.address = "tcp://0.0.0.0:9091/";
+      server.address = "tcp://localhost:9091/";
 
       identity_providers.oidc.clients = map defaultConfig oidcConfigs;
       access_control = {
@@ -225,4 +225,14 @@ in
     config.services.portunus.port
     9091
   ];
+
+  services.caddy = {
+    virtualHosts."auth.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:9091
+    '';
+
+    virtualHosts."ldap.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:17170
+    '';
+  };
 }

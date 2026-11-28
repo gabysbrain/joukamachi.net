@@ -49,4 +49,10 @@
     };
     extraConfigFiles = [ config.age.secrets.mopidy-jellyfin-conf.path ];
   };
+
+  services.caddy = {
+    virtualHosts."ttw.music.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:6680
+    '';
+  };
 }

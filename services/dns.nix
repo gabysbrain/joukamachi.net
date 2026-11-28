@@ -21,23 +21,23 @@ let
     "cherry" = "10.0.0.60";
     "katana" = "10.0.0.90";
 
-    "auth" = hosts.kura;
+    "auth" = hosts.apple;
     "backup" = hosts.kura;
     "cachix" = hosts.kura;
     "chat" = hosts.kura;
     "code" = hosts.kura;
     "db" = hosts.kura;
     "grocy" = hosts.kura;
-    "ldap" = hosts.kura;
+    "ldap" = hosts.apple;
     "media" = hosts.kura;
-    "metrics" = hosts.kura;
-    "monitor" = hosts.kura;
+    "metrics" = hosts.peach;
+    "monitor" = hosts.peach;
     "photos" = hosts.kura;
     "snapserver" = hosts.kura;
     "syncthing" = hosts.kura;
     "taskserver" = hosts.kura;
     "ttw.music" = hosts.kura;
-    "zigbee" = hosts.kura;
+    "zigbee" = hosts.bananacreme;
 
     "redis" = hosts.pumpkin;
 

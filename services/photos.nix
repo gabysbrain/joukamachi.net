@@ -21,4 +21,11 @@
     "video"
     "render"
   ];
+
+  services.caddy = {
+    virtualHosts."photos.joukamachi.net".extraConfig = ''
+      reverse_proxy http://[::1]:${toString config.services.immich.port}
+    '';
+  };
+
 }
