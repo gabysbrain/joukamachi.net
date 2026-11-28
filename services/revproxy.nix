@@ -77,15 +77,6 @@
       };
     };
 
-    virtualHosts."code.joukamachi.net" = {
-      enableACME = true;
-      forceSSL = true;
-      acmeRoot = null;
-      locations."/" = {
-        proxyPass = "http://localhost:3001/";
-      };
-    };
-
     virtualHosts."ldap.joukamachi.net" = {
       enableACME = true;
       forceSSL = true;
