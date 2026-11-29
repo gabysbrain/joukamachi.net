@@ -21,7 +21,6 @@
     fsType = "ext4";
   };
 
-
   # Packages
   environment.systemPackages = with pkgs; [
     # customize as needed!

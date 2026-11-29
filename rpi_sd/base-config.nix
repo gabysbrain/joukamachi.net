@@ -22,7 +22,7 @@
     enable = true;
     settings.PermitRootLogin = "yes";
     #extraConfig = ''
-      #IPQos 0x00
+    #IPQos 0x00
     #'';
   };
 

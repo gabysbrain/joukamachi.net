@@ -35,8 +35,11 @@ in
   services.victoriametrics = {
     enable = true;
   };
-  
-  networking.firewall.allowedTCPPorts = [ 8086 8428 ];
+
+  networking.firewall.allowedTCPPorts = [
+    8086
+    8428
+  ];
 
   services.telegraf = {
     extraConfig = {

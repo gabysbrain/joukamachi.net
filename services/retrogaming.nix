@@ -14,24 +14,24 @@
     pegasus-frontend
     retroarch-free
     /*
-    (retroarch.withCores (cores: with cores; [
-      fbneo           # arcade
-      mame2003-plus   # arcade
-      dosbox-pure     # DOS
-      beetle-pce      # Turbografix/NEC things
-      gambatte        # GB/GBC
-      mgba            # GBA
-      melonds         # DS
-      fceumm          # NES
-      mupen64plus     # N64
-      snes9x          # SNES
-      genesis-plus-gx # genesis and mastersystem(?)
-      picodrive       # sega 32x
-      flycast         # Dreamcast
-      duckstation     # PS
-      dolphin         # Gamecube/Wii
-      xemu            # Xbox
-    ]))
+      (retroarch.withCores (cores: with cores; [
+        fbneo           # arcade
+        mame2003-plus   # arcade
+        dosbox-pure     # DOS
+        beetle-pce      # Turbografix/NEC things
+        gambatte        # GB/GBC
+        mgba            # GBA
+        melonds         # DS
+        fceumm          # NES
+        mupen64plus     # N64
+        snes9x          # SNES
+        genesis-plus-gx # genesis and mastersystem(?)
+        picodrive       # sega 32x
+        flycast         # Dreamcast
+        duckstation     # PS
+        dolphin         # Gamecube/Wii
+        xemu            # Xbox
+      ]))
     */
   ];
 
