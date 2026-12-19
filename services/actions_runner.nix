@@ -5,7 +5,7 @@ let
     # Obtaining the path to the runner token file may differ
     # tokenFile should be in format TOKEN=<secret>, since it's EnvironmentFile for systemd
     secrets.server.connections.default.token_url = config.age.secrets.forgejo-runner-token.path;
-    labels = [
+    settings.runner.labels = [
       "ubuntu-latest:docker://node:16-bullseye"
       "ubuntu-22.04:docker://node:16-bullseye"
       "ubuntu-20.04:docker://node:16-bullseye"
