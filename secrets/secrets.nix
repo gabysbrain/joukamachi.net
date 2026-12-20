@@ -32,7 +32,8 @@ in
   "mopidy-jellyfin-conf.age".publicKeys = me ++ servers;
   "portunus-seedfile.age".publicKeys = me ++ [ apple ];
   "atticd-env.age".publicKeys = me ++ servers;
-  "forgejo-runner-token.age".publicKeys = me ++ servers;
+  "forgejo-runner-token-kura-1.age".publicKeys = me ++ [ kura ];
+  "forgejo-runner-token-kura-2.age".publicKeys = me ++ [ kura ];
   "authelia-jwt-secret.age".publicKeys = me ++ [ apple ];
   "authelia-ldap-pw.age".publicKeys = me ++ [ apple ];
   "authelia-oidc-issuer.age".publicKeys = me ++ [ apple ];

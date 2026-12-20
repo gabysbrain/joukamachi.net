@@ -1,10 +1,11 @@
 { pkgs, config, ... }:
 let
-  defaultRunnerConfig = uuid: {
+  defaultRunnerConfig = name: uuid: {
     enable = true;
     # Obtaining the path to the runner token file may differ
     # tokenFile should be in format TOKEN=<secret>, since it's EnvironmentFile for systemd
-    secrets.server.connections.default.token_url = config.age.secrets.forgejo-runner-token.path;
+    secrets.server.connections.default.token_url =
+      config.age.secrets."forgejo-runner-token-${name}".path;
     settings.runner.labels = [
       "ubuntu-latest:docker://node:16-bullseye"
       "ubuntu-22.04:docker://node:16-bullseye"
@@ -37,7 +38,8 @@ in
   # cross-compile arch64
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
-  age.secrets.forgejo-runner-token.file = ../secrets/forgejo-runner-token.age;
+  age.secrets.forgejo-runner-token-kura-1.file = ../secrets/forgejo-runner-token-kura-1.age;
+  age.secrets.forgejo-runner-token-kura-2.file = ../secrets/forgejo-runner-token-kura-2.age;
 
   # podman or docker needed for vistualized runner hosts
   virtualisation = {
@@ -50,7 +52,7 @@ in
   };
 
   services.forgejo-runner = {
-    instances.runner-1 = defaultRunnerConfig "d3091459-1e98-484e-9903-1d3caf3aa068";
-    instances.runner-2 = defaultRunnerConfig "29bc8041-f6f4-468f-82a4-a72ba17a6ec5";
+    instances.runner-1 = defaultRunnerConfig "kura-1" "4800238c-0f65-4371-9806-46ab0634ad7a";
+    instances.runner-2 = defaultRunnerConfig "kura-2" "e5c6a1f1-f1ad-46a3-bd3d-8d63e9a9a555";
   };
 }
