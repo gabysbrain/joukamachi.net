@@ -126,6 +126,9 @@ in
     virtualHosts."metrics.joukamachi.net".extraConfig = ''
       reverse_proxy http://localhost:8428
     '';
+    virtualHosts."logs.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:9428
+    '';
     virtualHosts."monitor.joukamachi.net".extraConfig = ''
       reverse_proxy http://localhost:2342
     '';
