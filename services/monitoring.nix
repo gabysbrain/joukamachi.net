@@ -35,6 +35,9 @@ in
   services.victoriametrics = {
     enable = true;
   };
+  services.victorialogs = {
+    enable = true;
+  };
 
   networking.firewall.allowedTCPPorts = [
     8086
