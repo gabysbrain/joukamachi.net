@@ -37,6 +37,9 @@ in
   };
   services.victorialogs = {
     enable = true;
+    extraOptions = [
+      "-retentionPeriod=90d"
+    ];
   };
 
   networking.firewall.allowedTCPPorts = [
