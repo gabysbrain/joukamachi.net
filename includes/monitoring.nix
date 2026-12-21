@@ -56,11 +56,6 @@
         ];
         outputs = [
           {
-            name = "loki";
-            host = "db.joukamachi.net";
-            port = 3100;
-          }
-          {
             name = "http";
             host = "logs.joukamachi.net";
             port = 9428;
