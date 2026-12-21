@@ -42,6 +42,7 @@ in
   networking.firewall.allowedTCPPorts = [
     8086
     8428
+    9428
   ];
 
   services.telegraf = {
