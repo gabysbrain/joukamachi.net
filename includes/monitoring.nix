@@ -48,6 +48,9 @@
     enable = true;
 
     settings = {
+      service = {
+        log_level = "warn";
+      };
       pipeline = {
         inputs = [
           {
