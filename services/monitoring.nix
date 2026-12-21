@@ -35,6 +35,9 @@ in
   services.victoriametrics = {
     enable = true;
   };
+  services.victorialogs = {
+    enable = true;
+  };
 
   networking.firewall.allowedTCPPorts = [
     8086
@@ -122,6 +125,9 @@ in
   services.caddy = {
     virtualHosts."metrics.joukamachi.net".extraConfig = ''
       reverse_proxy http://localhost:8428
+    '';
+    virtualHosts."logs.joukamachi.net".extraConfig = ''
+      reverse_proxy http://localhost:9428
     '';
     virtualHosts."monitor.joukamachi.net".extraConfig = ''
       reverse_proxy http://localhost:2342

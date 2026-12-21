@@ -29,6 +29,7 @@ let
     "db" = hosts.kura;
     "grocy" = hosts.kura;
     "ldap" = hosts.apple;
+    "logs" = hosts.peach;
     "media" = hosts.kura;
     "metrics" = hosts.peach;
     "monitor" = hosts.peach;

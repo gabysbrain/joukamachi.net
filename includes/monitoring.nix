@@ -48,6 +48,9 @@
     enable = true;
 
     settings = {
+      service = {
+        log_level = "warn";
+      };
       pipeline = {
         inputs = [
           {
@@ -56,9 +59,12 @@
         ];
         outputs = [
           {
-            name = "loki";
-            host = "db.joukamachi.net";
-            port = 3100;
+            name = "http";
+            host = "logs.joukamachi.net";
+            port = 9428;
+            uri = "/insert/jsonline?_stream_fields=_SYSTEMD_UNIT&_msg_field=MESSAGE&_time_field=date";
+            format = "json_lines";
+            json_date_format = "iso8601";
           }
         ];
       };

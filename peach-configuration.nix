@@ -16,9 +16,19 @@
 
   networking.hostName = "peach";
 
-  fileSystems."/var/lib/private/victoriametrics" = {
+  fileSystems."/data" = {
     device = "/dev/disk/by-label/data";
     fsType = "ext4";
+  };
+  fileSystems."/var/lib/private/victoriametrics" = {
+    device = "/data/victoriametrics";
+    options = [ "bind" ];
+    fsType = "none";
+  };
+  fileSystems."/var/lib/private/victorialogs" = {
+    device = "/data/victorialogs";
+    options = [ "bind" ];
+    fsType = "none";
   };
 
   # Packages
