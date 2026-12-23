@@ -1,0 +1,37 @@
+name: 'Matrix Notify (Forgejo)'
+description: 'Send a Matrix notice summarising a Forgejo Actions workflow run, with per-job reactions'
+branding:
+  icon: message-square
+  color: yellow
+inputs:
+  access_token:
+    description: Access token for the Matrix bot account
+    required: true
+  room_id:
+    description: Matrix room ID to send the message to (e.g. !abc:matrix.org)
+    required: true
+  needs:
+    description: Pass `${{ toJSON(needs) }}` here so the action knows the result of each upstream job
+    required: true
+  homeserver:
+    description: Matrix homeserver base URL
+    required: false
+    default: 'https://matrix.org'
+  ignore_pattern:
+    description: Regex applied to job ids; matching jobs get no reaction
+    required: false
+    default: ''
+  summarise_success:
+    description: Only add one reaction summarising successful jobs
+    required: false
+    default: 'false'
+  workflow_description:
+    description: Custom text added to the message describing this workflow
+    required: false
+    default: ''
+outputs:
+  eventId:
+    description: The Matrix event ID of the sent message
+runs:
+  using: 'node20'
+  main: 'index.js'
