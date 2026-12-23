@@ -18,7 +18,7 @@ jobs:
     needs: 
       - build
     steps:
-      - uses: Cadair/matrix-notify-action@main
+      - uses: https://github.com/Cadair/matrix-notify-action@main
         id: message
         with:
           matrix_token: ${{ secrets.matrix_access_token }}
