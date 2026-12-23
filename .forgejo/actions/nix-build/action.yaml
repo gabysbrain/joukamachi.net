@@ -6,6 +6,12 @@ inputs:
 runs:
   using: "composite"
   steps:
+    - name: ensure hosts
+      run: |
+        if [[ -z "${{ inputs.hosts }}" ]]; then
+          echo "at least one host must be defined in hosts" 1>&2
+          exit 1
+        fi
     - uses: actions/checkout@v4
     - run: echo "hosts=${{ inputs.hosts }}" >> $FORGEJO_ENV
     - name: set up output refs
