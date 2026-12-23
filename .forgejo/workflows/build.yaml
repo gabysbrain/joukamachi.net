@@ -22,7 +22,7 @@ jobs:
       - uses: ./.forgejo/actions/forgejo-matrix-notify-action
         id: message
         with:
-          access_token: ${{ secrets.matrix_access_token }}
+          access_token: ${{ secrets.MATRIX_ACCESS_TOKEN }}
           homeserver: "https://chat.joukamachi.net"
           room_id: "!GaSl6XbFt4d6DYNUVb:joukamachi.net"
           needs: ${{ toJSON(needs) }}
