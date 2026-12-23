@@ -18,6 +18,7 @@ jobs:
     needs: 
       - build
     steps:
+      - uses: actions/checkout@v4
       - uses: ./.forgejo/actions/forgejo-matrix-notify-action
         id: message
         with:
