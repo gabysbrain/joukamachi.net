@@ -18,12 +18,12 @@ jobs:
     needs: 
       - build
     steps:
-      - uses: https://github.com/Cadair/matrix-notify-action@main
+      - uses: ./.forgejo/actions/forgejo-matrix-notify-action
         id: message
         with:
-          matrix_token: ${{ secrets.matrix_access_token }}
-          github_token: ${{ secrets.FORGEJO_TOKEN }}
+          access_token: ${{ secrets.matrix_access_token }}
           homeserver: "https://chat.joukamachi.net"
-          roomid: "!GaSl6XbFt4d6DYNUVb:joukamachi.net"
+          room_id: "!GaSl6XbFt4d6DYNUVb:joukamachi.net"
+          needs: ${{ toJSON(needs) }}
       - name: Print event ID
         run: echo "Sent Matrix event '${{ steps.message.outputs.eventId }}'"
