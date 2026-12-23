@@ -7,7 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Determine hosts
-        run: echo "BUILD_HOSTS=$(nix flake show --json | nix run 'nixpkgs#jq' -- '.nixosConfigurations | keys | .[]' -r)" >> $FORGEJO_ENV
+        run: echo "BUILD_HOSTS=$(nix flake show --json | nix run 'nixpkgs#jq' -- '.nixosConfigurations | keys | join(" ")' -r)" >> $FORGEJO_ENV
       - run: echo "build list:" ${{ env.BUILD_HOSTS }}
       - uses: ./.forgejo/actions/nix-build
         with:
