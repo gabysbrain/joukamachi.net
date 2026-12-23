@@ -18,6 +18,6 @@ runs:
         # set up the output refs within the flake for the hosts
         read -ra host_array <<< "$hosts"
         mapfile -t output_refs < <(printf ".#nixosConfigurations.%s.config.system.build.toplevel " ${hosts})
-        echo "${output_refs[@]}"
+        echo "building targets ${output_refs[@]}"
         echo "output_refs=${output_refs[@]}" >> $FORGEJO_ENV
     - run: nix build -L --print-out-paths --no-link ${output_refs}
