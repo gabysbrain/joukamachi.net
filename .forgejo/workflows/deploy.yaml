@@ -38,9 +38,17 @@ jobs:
       - name: Determine derivation
         id: derivation
         run: |
-          echo "derivation=$(nix run 'nixpkgs#jq' -- -r '.${{ matrix.host }}' <<< ${{ needs.build-all.outputs.host_refs }})" >> $FORGEJO_OUTPUT
-      - run: echo ${{ steps.derivation.outputs.derivation }}
-      - run: nix copy --no-check-sigs --to ssh://deploy@${{ matrix.host }}.joukamachi.net?ssh-key=${{ env.DEPLOY_KEY_FILE }} ${{ steps.derivation.outputs.derivation }}
+          echo "derivation=$(nix run 'nixpkgs#jq' -- -r '.${{ matrix.host }}' <<< ${{ needs.build-all.outputs.host_refs }})" >> $FORGEJO_ENV
+      - run: echo ${{ env.derivation }}
+      - run: nix copy --no-check-sigs --to ssh://deploy@${{ matrix.host }}.joukamachi.net?ssh-key=${{ env.DEPLOY_KEY_FILE }} ${{ env.derivation }}
+      - name: Record derivation
+        run: |
+          mkdir -p out
+          echo ${{ env.derivation }} > out/${{ matrix.host }}.txt
+      - uses: actions/upload-artifact@v3
+        with:
+          name: ref-${{ matrix.host }}
+          path: out/${{ matrix.host }}.txt
   switch-all:
     #FIXME: there is kind of an order to switching: dns first, then others
     runs-on: native
@@ -49,5 +57,10 @@ jobs:
       matrix:
         host: ${{ fromJSON(needs.define-matrix.outputs.hosts) }}
     steps:
-      - run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo nix-env -p /nix/var/nix/profiles/system --set ${{ needs.copy.outputs.derivation }}
+      - uses: actions/download-artifact@v3
+        with:
+          name: ref-${{ matrix.host }}
+          path: in
+      - run: echo "derivation=$(cat in/${{ matrix.host }}.txt)" >> $FORGEJO_ENV
+      - run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo nix-env -p /nix/var/nix/profiles/system --set ${{ env.derivation }}
       - run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration switch
