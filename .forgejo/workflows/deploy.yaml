@@ -21,6 +21,8 @@ jobs:
   copy:
     runs-on: native
     needs: [ "build-all", "define-matrix" ]
+    outputs:
+      derivation: ${{ steps.derivation.outputs.derivation }}
     strategy:
       matrix:
         host: ${{ fromJSON(needs.define-matrix.outputs.hosts) }}
@@ -33,54 +35,19 @@ jobs:
         run: |
           echo "${{ vars.SSH_KNOWN_HOSTS }}" > /tmp/nixos_deploy_known_hosts
           chmod 0600 /tmp/nixos_deploy_known_hosts
-      - run: |
-          echo "derivation=$(nix run 'nixpkgs#jq' -- -r '.${{ matrix.host }}' <<< ${{ needs.build-all.outputs.host_refs }})" >> $FORGEJO_ENV
-      - run: echo ${{ env.derivation }}
-      - run: nix copy --no-check-sigs --to ssh://deploy@${{ matrix.host }}.joukamachi.net?ssh-key=${{ env.DEPLOY_KEY_FILE }} ${{ env.derivation }}
-      #- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo nix-env -p /nix/var/nix/profiles/system --set $(readlink ./result)
-  #deploy-switch:
-    #if: ${{ !inputs.should_reboot && forgejo.ref == 'refs/heads/main' }}
-    #needs:
-      #- build-and-copy
-    #runs-on: native
-    #strategy:
-      #matrix:
-        #host: ["kura", "apple", "bananacreme", "cherry", "pumpkin"]
-    #steps:
-      ##- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration switch
-      #- run: echo "switch ${{ matrix.host }}"
-  #deploy-boot:
-    #if: ${{ inputs.should_reboot && forgejo.ref == 'refs/heads/main' }}
-    #needs:
-      #- build-and-copy
-    #runs-on: native
-    #strategy:
-      #matrix:
-        #host: ["kura", "apple", "bananacreme", "cherry", "pumpkin"]
-    #steps:
-      ##- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration boot
-      #- run: echo "boot ${{ matrix.host }}"
-  #reboot:
-    #if: ${{ inputs.should_reboot && forgejo.ref == 'refs/heads/main' }}
-    #needs:
-      #- deploy-boot
-    #runs-on: native
-    #strategy:
-      #matrix:
-        #host: ["apple", "bananacreme", "cherry", "pumpkin"]
-    #steps:
-      ##- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo reboot
-      ##- run: sleep 600
-      #- run: echo "reboot ${{ matrix.host }}"
-      #- run: echo "sleep ${{ matrix.host }}"
-  #deploy-test:
-    #if: forgejo.ref != 'refs/head/main'
-    #needs:
-      #- build-and-copy
-    #runs-on: native
-    #strategy:
-      #matrix:
-        #host: ["kura", "apple", "bananacreme", "cherry", "pumpkin"]
-    #steps:
-      ##- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration test
-      #- run: echo "test ${{ matrix.host }}"
+      - name: Determine derivation
+        id: derivation
+        run: |
+          echo "derivation=$(nix run 'nixpkgs#jq' -- -r '.${{ matrix.host }}' <<< ${{ needs.build-all.outputs.host_refs }})" >> $FORGEJO_OUTPUT
+      - run: echo ${{ steps.derivation.outputs.derivation }}
+      - run: nix copy --no-check-sigs --to ssh://deploy@${{ matrix.host }}.joukamachi.net?ssh-key=${{ env.DEPLOY_KEY_FILE }} ${{ steps.derivation.outputs.derivation }}
+  switch-all:
+    #FIXME: there is kind of an order to switching: dns first, then others
+    runs-on: native
+    needs: [ "copy", "define-matrix" ]
+    strategy:
+      matrix:
+        host: ${{ fromJSON(needs.define-matrix.outputs.hosts) }}
+    steps:
+      - run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo nix-env -p /nix/var/nix/profiles/system --set ${{ needs.copy.outputs.derivation }}
+      - run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration switch
