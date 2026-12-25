@@ -1,11 +1,4 @@
-on:
-  workflow_dispatch:
-    inputs:
-      should_reboot:
-        description: "reboot server"
-        type: boolean
-        required: true
-        default: 'false'
+on: push
 
 env:
   DEPLOY_KEY_FILE: /tmp/id_nixos_deploy_key
