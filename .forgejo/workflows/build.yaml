@@ -1,15 +1,23 @@
 on:
   pull_request:
+  workflow_call:
+    outputs:
+      host_refs:
+        description: "JSON map of host to nix derivation"
+        value: ${{ jobs.build.outputs.host_refs }}
 
 jobs:
   build:
     runs-on: native
+    outputs:
+      host_refs: ${{ steps.nix-build.outputs.host_refs }}
     steps:
       - uses: actions/checkout@v4
       - name: Determine hosts
         run: echo "BUILD_HOSTS=$(nix flake show --json | nix run 'nixpkgs#jq' -- '.nixosConfigurations | keys | join(" ")' -r)" >> $FORGEJO_ENV
       - run: echo "build list:" ${{ env.BUILD_HOSTS }}
       - uses: ./.forgejo/actions/nix-build
+        id: nix-build
         with:
           hosts: ${{ env.BUILD_HOSTS }}
   notify:
