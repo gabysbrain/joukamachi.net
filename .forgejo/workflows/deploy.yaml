@@ -38,49 +38,49 @@ jobs:
       - run: echo ${{ env.derivation }}
       - run: nix copy --no-check-sigs --to ssh://deploy@${{ matrix.host }}.joukamachi.net?ssh-key=${{ env.DEPLOY_KEY_FILE }} ${{ env.derivation }}
       #- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo nix-env -p /nix/var/nix/profiles/system --set $(readlink ./result)
-  deploy-switch:
-    if: ${{ !inputs.should_reboot && forgejo.ref == 'refs/heads/main' }}
-    needs:
-      - build-and-copy
-    runs-on: native
-    strategy:
-      matrix:
-        host: ["kura", "apple", "bananacreme", "cherry", "pumpkin"]
-    steps:
-      #- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration switch
-      - run: echo "switch ${{ matrix.host }}"
-  deploy-boot:
-    if: ${{ inputs.should_reboot && forgejo.ref == 'refs/heads/main' }}
-    needs:
-      - build-and-copy
-    runs-on: native
-    strategy:
-      matrix:
-        host: ["kura", "apple", "bananacreme", "cherry", "pumpkin"]
-    steps:
-      #- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration boot
-      - run: echo "boot ${{ matrix.host }}"
-  reboot:
-    if: ${{ inputs.should_reboot && forgejo.ref == 'refs/heads/main' }}
-    needs:
-      - deploy-boot
-    runs-on: native
-    strategy:
-      matrix:
-        host: ["apple", "bananacreme", "cherry", "pumpkin"]
-    steps:
-      #- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo reboot
-      #- run: sleep 600
-      - run: echo "reboot ${{ matrix.host }}"
-      - run: echo "sleep ${{ matrix.host }}"
-  deploy-test:
-    if: forgejo.ref != 'refs/head/main'
-    needs:
-      - build-and-copy
-    runs-on: native
-    strategy:
-      matrix:
-        host: ["kura", "apple", "bananacreme", "cherry", "pumpkin"]
-    steps:
-      #- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration test
-      - run: echo "test ${{ matrix.host }}"
+  #deploy-switch:
+    #if: ${{ !inputs.should_reboot && forgejo.ref == 'refs/heads/main' }}
+    #needs:
+      #- build-and-copy
+    #runs-on: native
+    #strategy:
+      #matrix:
+        #host: ["kura", "apple", "bananacreme", "cherry", "pumpkin"]
+    #steps:
+      ##- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration switch
+      #- run: echo "switch ${{ matrix.host }}"
+  #deploy-boot:
+    #if: ${{ inputs.should_reboot && forgejo.ref == 'refs/heads/main' }}
+    #needs:
+      #- build-and-copy
+    #runs-on: native
+    #strategy:
+      #matrix:
+        #host: ["kura", "apple", "bananacreme", "cherry", "pumpkin"]
+    #steps:
+      ##- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration boot
+      #- run: echo "boot ${{ matrix.host }}"
+  #reboot:
+    #if: ${{ inputs.should_reboot && forgejo.ref == 'refs/heads/main' }}
+    #needs:
+      #- deploy-boot
+    #runs-on: native
+    #strategy:
+      #matrix:
+        #host: ["apple", "bananacreme", "cherry", "pumpkin"]
+    #steps:
+      ##- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo reboot
+      ##- run: sleep 600
+      #- run: echo "reboot ${{ matrix.host }}"
+      #- run: echo "sleep ${{ matrix.host }}"
+  #deploy-test:
+    #if: forgejo.ref != 'refs/head/main'
+    #needs:
+      #- build-and-copy
+    #runs-on: native
+    #strategy:
+      #matrix:
+        #host: ["kura", "apple", "bananacreme", "cherry", "pumpkin"]
+    #steps:
+      ##- run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration test
+      #- run: echo "test ${{ matrix.host }}"
