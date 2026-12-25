@@ -34,4 +34,4 @@ runs:
         echo "nix_paths=${nix_paths[@]}" >> $FORGEJO_ENV
     - name: record host and derivations
       run: |
-        echo host_refs="$(paste <(echo $hosts | tr ' ' '\n') <(echo $nix_paths | tr ' ' '\n') | nix run 'nixpkgs#jq' -- -c -Rn '[inputs | split("\t")] | map({(.[0]): .[1]}) | add')" >> $FORGEJO_OUTPUT
+        echo "host_refs='$(paste <(echo $hosts | tr ' ' '\n') <(echo $nix_paths | tr ' ' '\n') | nix run 'nixpkgs#jq' -- -c -Rn '[inputs | split("\t")] | map({(.[0]): .[1]}) | add')'" >> $FORGEJO_OUTPUT
