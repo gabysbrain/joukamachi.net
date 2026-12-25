@@ -20,19 +20,19 @@ jobs:
         id: nix-build
         with:
           hosts: ${{ env.BUILD_HOSTS }}
-  notify:
-    if: always()
-    runs-on: native
-    needs: 
-      - build
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.forgejo/actions/forgejo-matrix-notify-action
-        id: message
-        with:
-          access_token: ${{ secrets.MATRIX_ACCESS_TOKEN }}
-          homeserver: "https://chat.joukamachi.net"
-          room_id: "!GaSl6XbFt4d6DYNUVb:joukamachi.net"
-          needs: ${{ toJSON(needs) }}
-      - name: Print event ID
-        run: echo "Sent Matrix event '${{ steps.message.outputs.eventId }}'"
+  #notify:
+    #if: always()
+    #runs-on: native
+    #needs: 
+      #- build
+    #steps:
+      #- uses: actions/checkout@v4
+      #- uses: ./.forgejo/actions/forgejo-matrix-notify-action
+        #id: message
+        #with:
+          #access_token: ${{ secrets.MATRIX_ACCESS_TOKEN }}
+          #homeserver: "https://chat.joukamachi.net"
+          #room_id: "!GaSl6XbFt4d6DYNUVb:joukamachi.net"
+          #needs: ${{ toJSON(needs) }}
+      #- name: Print event ID
+        #run: echo "Sent Matrix event '${{ steps.message.outputs.eventId }}'"
