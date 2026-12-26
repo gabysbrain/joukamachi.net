@@ -23,7 +23,6 @@ let
 
     "auth" = hosts.apple;
     "backup" = hosts.kura;
-    "cachix" = hosts.kura;
     "chat" = hosts.kura;
     "code" = hosts.kura;
     "db" = hosts.kura;
