@@ -62,5 +62,6 @@ jobs:
           name: ref-${{ matrix.host }}
           path: in
       - run: echo "derivation=$(cat in/${{ matrix.host }}.txt)" >> $FORGEJO_ENV
+      - run: echo "switching to ${{ env.derivation }}"
       - run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo nix-env -p /nix/var/nix/profiles/system --set ${{ env.derivation }}
       - run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration switch
