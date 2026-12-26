@@ -26,7 +26,6 @@
     ./services/chat.nix
     ./services/code.nix
     ./services/actions_runner.nix
-    ./services/loki.nix
     ./services/mopidy.nix
     ./services/samba.nix
     ./services/snapserver.nix
