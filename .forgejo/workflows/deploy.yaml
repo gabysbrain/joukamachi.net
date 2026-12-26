@@ -1,4 +1,7 @@
-on: push
+on: 
+  push:
+    branches:
+      - 'main'
 
 env:
   DEPLOY_KEY_FILE: /tmp/id_nixos_deploy_key
