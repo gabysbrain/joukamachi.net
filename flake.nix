@@ -64,19 +64,19 @@
           agenix.nixosModules.default
         ];
       };
-      nixosConfigurations.cherry = nixpkgs.lib.nixosSystem {
-        system = "aarch64-linux";
-        modules = [
-          # rpi stuff
-          #nixos-hardware.nixosModules.raspberry-pi-4
-          #"${nixpkgs}/nixos/modules/installer/sd-card/sd-image-aarch64.nix"
+      #nixosConfigurations.cherry = nixpkgs.lib.nixosSystem {
+        #system = "aarch64-linux";
+        #modules = [
+          ## rpi stuff
+          ##nixos-hardware.nixosModules.raspberry-pi-4
+          ##"${nixpkgs}/nixos/modules/installer/sd-card/sd-image-aarch64.nix"
 
-          # actual system stuff
-          ./cherry-configuration.nix
-          agenix.nixosModules.default
-          adblock-unbound.nixosModules.default
-        ];
-      };
+          ## actual system stuff
+          #./cherry-configuration.nix
+          #agenix.nixosModules.default
+          #adblock-unbound.nixosModules.default
+        #];
+      #};
       nixosConfigurations.peach = nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
         modules = [

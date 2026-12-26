@@ -12,3 +12,7 @@ repos:
   rev: v1.2.0
   hooks:
   - id: nixfmt-nix
+- repo: https://code.forgejo.org/forgejo/runner
+  rev: v11.1.1
+  hooks:
+    - id: forgejo-runner-validate

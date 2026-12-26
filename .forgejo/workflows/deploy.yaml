@@ -1,71 +1,70 @@
-on:
-  workflow_dispatch:
-    inputs:
-      should_reboot:
-        description: "reboot server"
-        type: boolean
-        required: true
-        default: 'false'
+on: 
+  push:
+    branches:
+      - 'main'
 
 env:
   DEPLOY_KEY_FILE: /tmp/id_nixos_deploy_key
   NIX_SSHOPTS: -o UserKnownHostsFile=/tmp/nixos_deploy_known_hosts
 
 jobs:
-  build-and-copy:
+  build-all:
+    uses: ./.forgejo/workflows/build.yaml
+  define-matrix:
     runs-on: native
+    needs: build-all
+    outputs:
+      hosts: ${{ steps.get-hosts.outputs.hosts }}
+    steps:
+      - name: Determine hosts
+        id: get-hosts
+        run: |
+          nix run 'nixpkgs#jq' -- keys <<< ${{ needs.build-all.outputs.host_refs }}
+          echo "hosts=$(nix run 'nixpkgs#jq' -- -c -r keys <<< ${{ needs.build-all.outputs.host_refs }})" >> $FORGEJO_OUTPUT
+  copy:
+    runs-on: native
+    needs: [ "build-all", "define-matrix" ]
+    outputs:
+      derivation: ${{ steps.derivation.outputs.derivation }}
     strategy:
       matrix:
-        host: ["kura", "apple", "bananacreme", "cherry", "pumpkin"]
+        host: ${{ fromJSON(needs.define-matrix.outputs.hosts) }}
     steps:
-      - uses: actions/checkout@v4
-      - run: make HOST=${{ matrix.host }} build
-      - run: |
+      - name: Copy key
+        run: |
           echo "${{ secrets.DEPLOY_SSH_KEY }}" > "${{ env.DEPLOY_KEY_FILE }}"
           chmod 0600 /tmp/id_nixos_deploy_key
-      - run: |
+      - name: Ensure known host
+        run: |
           echo "${{ vars.SSH_KNOWN_HOSTS }}" > /tmp/nixos_deploy_known_hosts
           chmod 0600 /tmp/nixos_deploy_known_hosts
-      - run: nix copy --no-check-sigs --to ssh://deploy@${{ matrix.host }}.joukamachi.net?ssh-key=${{ env.DEPLOY_KEY_FILE }} ./result
-      - run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo nix-env -p /nix/var/nix/profiles/system --set $(readlink ./result)
-  deploy-switch:
-    if: ${{ !inputs.should_reboot && forgejo.ref == 'refs/heads/main' }}
-    needs:
-      - build-and-copy
+      - name: Determine derivation
+        id: derivation
+        run: |
+          echo "derivation=$(nix run 'nixpkgs#jq' -- -r '.${{ matrix.host }}' <<< ${{ needs.build-all.outputs.host_refs }})" >> $FORGEJO_ENV
+      - run: echo ${{ env.derivation }}
+      - run: nix copy --no-check-sigs --to ssh://deploy@${{ matrix.host }}.joukamachi.net?ssh-key=${{ env.DEPLOY_KEY_FILE }} ${{ env.derivation }}
+      - name: Record derivation
+        run: |
+          mkdir -p out
+          echo ${{ env.derivation }} > out/${{ matrix.host }}.txt
+      - uses: actions/upload-artifact@v3
+        with:
+          name: ref-${{ matrix.host }}
+          path: out/${{ matrix.host }}.txt
+  switch-all:
+    #FIXME: there is kind of an order to switching: dns first, then others
     runs-on: native
+    needs: [ "copy", "define-matrix" ]
     strategy:
       matrix:
-        host: ["kura", "apple", "bananacreme", "cherry", "pumpkin"]
+        host: ${{ fromJSON(needs.define-matrix.outputs.hosts) }}
     steps:
+      - uses: actions/download-artifact@v3
+        with:
+          name: ref-${{ matrix.host }}
+          path: in
+      - run: echo "derivation=$(cat in/${{ matrix.host }}.txt)" >> $FORGEJO_ENV
+      - run: echo "switching to ${{ env.derivation }}"
+      - run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo nix-env -p /nix/var/nix/profiles/system --set ${{ env.derivation }}
       - run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration switch
-  deploy-boot:
-    if: ${{ inputs.should_reboot && forgejo.ref == 'refs/heads/main' }}
-    needs:
-      - build-and-copy
-    runs-on: native
-    strategy:
-      matrix:
-        host: ["kura", "apple", "bananacreme", "cherry", "pumpkin"]
-    steps:
-      - run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration boot
-  reboot:
-    if: ${{ inputs.should_reboot && forgejo.ref == 'refs/heads/main' }}
-    needs:
-      - deploy-boot
-    runs-on: native
-    strategy:
-      matrix:
-        host: ["apple", "bananacreme", "cherry", "pumpkin"]
-    steps:
-      - run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo reboot
-      - run: sleep 600
-  deploy-test:
-    if: forgejo.ref != 'refs/head/main'
-    needs:
-      - build-and-copy
-    runs-on: native
-    strategy:
-      matrix:
-        host: ["kura", "apple", "bananacreme", "cherry", "pumpkin"]
-    steps:
-      - run: ssh ${{ env.NIX_SSHOPTS }} -i "${{ env.DEPLOY_KEY_FILE }}" deploy@${{ matrix.host }}.joukamachi.net sudo /nix/var/nix/profiles/system/bin/switch-to-configuration test

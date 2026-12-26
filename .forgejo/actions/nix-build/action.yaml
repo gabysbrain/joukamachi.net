@@ -1,0 +1,37 @@
+inputs:
+  hosts:
+    default: "apple bananacreme cherry kura"
+    description: "List of target hosts to build"
+
+outputs:
+  host_refs:
+    description: A json table of host to ref paths
+
+runs:
+  using: "composite"
+  steps:
+    - name: ensure hosts
+      run: |
+        if [[ -z "${{ inputs.hosts }}" ]]; then
+          echo "at least one host must be defined in hosts" 1>&2
+          exit 1
+        fi
+    - run: echo "hosts=${{ inputs.hosts }}" >> $FORGEJO_ENV
+    - name: set up output refs
+      run: |
+        # set up the output refs within the flake for the hosts
+        read -ra host_array <<< "$hosts"
+        mapfile -t output_refs < <(printf ".#nixosConfigurations.%s.config.system.build.toplevel " ${hosts})
+        echo "building targets ${output_refs[@]}"
+        echo "output_refs=${output_refs[@]}" >> $FORGEJO_ENV
+    - name: Build derviations
+      run: |
+        nix_paths=$(nix build -L --print-out-paths --no-link ${output_refs})
+        OLDIFS=$IFS
+        IFS=$'\n'
+        nix_paths=($nix_paths)
+        IFS=$OLDIFS
+        echo "nix_paths=${nix_paths[@]}" >> $FORGEJO_ENV
+    - name: record host and derivations
+      run: |
+        echo "host_refs='$(paste <(echo $hosts | tr ' ' '\n') <(echo $nix_paths | tr ' ' '\n') | nix run 'nixpkgs#jq' -- -c -Rn '[inputs | split("\t")] | map({(.[0]): .[1]}) | add')'" >> $FORGEJO_OUTPUT

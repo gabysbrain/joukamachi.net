@@ -1,21 +1,38 @@
 on:
   pull_request:
+  workflow_call:
+    outputs:
+      host_refs:
+        description: "JSON map of host to nix derivation"
+        value: ${{ jobs.build.outputs.host_refs }}
 
 jobs:
-  matrix-generator:
+  build:
     runs-on: native
     outputs:
-      hosts: ${{ steps.generate_matrix.outputs.hosts }}
-    steps:
-      - id: generate_matrix
-        run: |
-          echo 'hosts=["kura", "apple", "bananacreme", "cherry", "pumpkin"]' >> $GITHUB_OUTPUT
-  build:
-    needs: matrix-generator
-    runs-on: native
-    strategy:
-      matrix:
-        host: ${{ fromJSON(needs.matrix-generator.outputs.hosts }}
+      host_refs: ${{ steps.nix-build.outputs.host_refs }}
     steps:
       - uses: actions/checkout@v4
-      - run: make HOST=${{ matrix.host }} build
+      - name: Determine hosts
+        run: echo "BUILD_HOSTS=$(nix flake show --json | nix run 'nixpkgs#jq' -- '.nixosConfigurations | keys | join(" ")' -r)" >> $FORGEJO_ENV
+      - run: echo "build list:" ${{ env.BUILD_HOSTS }}
+      - uses: ./.forgejo/actions/nix-build
+        id: nix-build
+        with:
+          hosts: ${{ env.BUILD_HOSTS }}
+  #notify:
+    #if: always()
+    #runs-on: native
+    #needs: 
+      #- build
+    #steps:
+      #- uses: actions/checkout@v4
+      #- uses: ./.forgejo/actions/forgejo-matrix-notify-action
+        #id: message
+        #with:
+          #access_token: ${{ secrets.MATRIX_ACCESS_TOKEN }}
+          #homeserver: "https://chat.joukamachi.net"
+          #room_id: "!GaSl6XbFt4d6DYNUVb:joukamachi.net"
+          #needs: ${{ toJSON(needs) }}
+      #- name: Print event ID
+        #run: echo "Sent Matrix event '${{ steps.message.outputs.eventId }}'"
