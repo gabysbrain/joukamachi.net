@@ -1,0 +1,97 @@
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+
+let
+  cfg = config.services.kitchenowl;
+  kitchenowlVersion = "v0.9.1";
+in
+
+with lib;
+
+{
+  options = {
+    services.kitchenowl = {
+      enable = mkOption {
+        default = false;
+        type = with types; bool;
+        description = ''
+          Start kitchenowl
+        '';
+      };
+
+      port = mkOption {
+        type = types.port;
+        default = 8080;
+        description = ''
+          Port the listener should listen on
+        '';
+      };
+
+      dbHostname = mkOption {
+        type = types.str;
+        default = "localhost";
+        description = ''
+          hostname of the database server
+        '';
+      };
+
+      dbPort = mkOption {
+        type = types.int;
+        default = 5432;
+        description = ''
+          port for the database server
+        '';
+      };
+
+      dbUsername = mkOption {
+        type = types.str;
+        default = "kitchenowl";
+        description = ''
+          username for the database connection
+        '';
+      };
+
+      dbPasswordFile = mkOption {
+        type = types.str;
+        description = ''
+          location of the file with password for the database user
+        '';
+      };
+
+      dbDatabase = mkOption {
+        type = types.str;
+        default = "kitchenowl";
+        description = ''
+          name of the database
+        '';
+      };
+    };
+  };
+
+  config = mkIf cfg.enable {
+    virtualisation.oci-containers.containers = {
+      "kitchenowl" = {
+        image = "ghcr.io/tombursch/kirtchenowl:${kitchenowlVersion}";
+
+        ports = [ "${toString cfg.port}:8080" ];
+        volumes = [
+          "/run/agenix:/run/agenix"
+        ];
+        environment = {
+          JWT_SECRET_KEY = "changeme";
+          DB_DRIVER = "postgresql";
+          DB_HOST = cfg.dbHostname;
+          DB_NAME = cfg.dbDatabase;
+          DB_USER = cfg.dbUsername;
+          DB_PASSWORD_FILE = cfg.dbPasswordFile;
+          DB_PORT = toString cfg.dbPort;
+        };
+        autoStart = true;
+      };
+    };
+  };
+}
