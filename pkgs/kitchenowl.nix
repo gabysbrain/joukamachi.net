@@ -40,6 +40,14 @@ with lib;
         '';
       };
 
+      dataDir = mkOption {
+        type = types.path;
+        default = /var/lib/kitchenowl;
+        description = ''
+          path to kitchenowl data dir
+        '';
+      };
+
       dbHostname = mkOption {
         type = types.str;
         default = "localhost";
@@ -89,6 +97,7 @@ with lib;
 
         ports = [ "${toString cfg.port}:8080" ];
         volumes = [
+          "${cfg.dataDir}:/data"
           "/run/agenix:/run/agenix"
         ];
         environment = {
