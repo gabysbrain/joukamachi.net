@@ -8,6 +8,15 @@
 let
   cfg = config.services.kitchenowl;
   kitchenowlVersion = "v0.9.1";
+  kitchenowlDigest = "sha256:e7526a4df44c779dfd70da6e46d9ec77b2d934fbafd1e7ebbcab75e4d49d8ac1";
+
+  kitchenowlImage = pkgs.dockerTools.pullImage {
+    imageName = "tombursch/kitchenowl";
+    imageDigest = kitchenowlDigest;
+    finalImageName = "kitchenowl";
+    finalImageTag = kitchenowlVersion;
+    hash = "sha256-tJ5d5CvIAkc8caWg4qef6h2joCRqnKeD5fJHx/oKUYc=";
+  };
 in
 
 with lib;
@@ -75,7 +84,8 @@ with lib;
   config = mkIf cfg.enable {
     virtualisation.oci-containers.containers = {
       "kitchenowl" = {
-        image = "ghcr.io/tombursch/kirtchenowl:${kitchenowlVersion}";
+        image = "kitchenowl:${kitchenowlVersion}";
+        imageFile = kitchenowlImage;
 
         ports = [ "${toString cfg.port}:8080" ];
         volumes = [
