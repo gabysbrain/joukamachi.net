@@ -86,6 +86,36 @@ with lib;
           name of the database
         '';
       };
+
+      environmentFile = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        description = ''
+          environment variables too secret to pass normally (shhhh)
+        '';
+      };
+
+      oauth = mkOption {
+        type = types.submodule {
+          options = {
+            issuer = mkOption {
+              type = types.nullOr types.str;
+              default = null;
+              description = ''
+                hostname of oidc provider
+              '';
+            };
+
+            clientId = mkOption {
+              type = types.nullOr types.str;
+              default = null;
+              description = ''
+                unique client id (secret is OIDC_CLIENT_SECRET in env file)
+              '';
+            };
+          };
+        };
+      };
     };
   };
 
@@ -108,7 +138,14 @@ with lib;
           DB_USER = cfg.dbUsername;
           DB_PASSWORD_FILE = cfg.dbPasswordFile;
           DB_PORT = toString cfg.dbPort;
+        }
+        // lib.optionalAttrs (cfg.oauth.issuer != null) {
+          OIDC_ISSUER = cfg.oauth.issuer;
+          OIDC_CLIENT_ID = cfg.oauth.clientId;
         };
+
+        environmentFiles = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
+
         autoStart = true;
       };
     };
