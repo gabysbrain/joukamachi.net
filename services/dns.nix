@@ -18,7 +18,7 @@ let
     "pumpkin" = "10.0.0.52";
     "bananacreme" = "10.0.0.53";
     "peach" = "10.0.0.54";
-    "cherry" = "10.0.0.60";
+    "cherry" = "10.0.0.55";
     "katana" = "10.0.0.90";
 
     "auth" = hosts.apple;
@@ -33,6 +33,7 @@ let
     "metrics" = hosts.peach;
     "monitor" = hosts.peach;
     "photos" = hosts.kura;
+    "shopping" = hosts.cherry;
     "snapserver" = hosts.kura;
     "syncthing" = hosts.kura;
     "taskserver" = hosts.kura;
