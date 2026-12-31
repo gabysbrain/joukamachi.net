@@ -87,6 +87,13 @@ with lib;
         '';
       };
 
+      frontendUrl = mkOption {
+        type = types.str;
+        description = ''
+          proper url for the frontend. needed for oidc and such
+        '';
+      };
+
       environmentFile = mkOption {
         type = types.nullOr types.str;
         default = null;
@@ -132,6 +139,7 @@ with lib;
         ];
         environment = {
           JWT_SECRET_KEY = "changeme";
+          FRONT_URL = cfg.frontendUrl;
           DB_DRIVER = "postgresql";
           DB_HOST = cfg.dbHostname;
           DB_NAME = cfg.dbDatabase;

@@ -16,6 +16,7 @@
     enable = true;
 
     port = 8912;
+    frontendUrl = "https://shopping.joukamachi.net";
     dataDir = "/var/lib/kitchenowl";
 
     dbHostname = "db.joukamachi.net";

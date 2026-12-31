@@ -44,6 +44,7 @@ pkgs.testers.runNixOSTest {
         enable = true;
 
         port = 12345;
+        frontendUrl = "http://machine:12345/";
         dataDir = "/tmp/kitchenowl";
         dbHostname = "db";
         dbUsername = "kitchenowl";
