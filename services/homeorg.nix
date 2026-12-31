@@ -10,8 +10,16 @@
     ../pkgs/kitchenowl.nix
   ];
 
-  age.secrets.kitchenowl-secrets.file = ../secrets/kitchenowl-secrets.age;
-  age.secrets.pg-kitchenowl-pw.file = ../secrets/pg-kitchenowl-pw.age;
+  age.secrets.kitchenowl-secrets = {
+    file = ../secrets/kitchenowl-secrets.age;
+    owner = "kitchenowl";
+    group = "kitchenowl";
+  };
+  age.secrets.pg-kitchenowl-pw = {
+    file = ../secrets/pg-kitchenowl-pw.age;
+    owner = "kitchenowl";
+    group = "kitchenowl";
+  };
   services.kitchenowl = {
     enable = true;
 
