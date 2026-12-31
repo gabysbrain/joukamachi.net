@@ -1,9 +1,15 @@
 {
   pkgs,
+  config,
   ...
 }:
 
 {
+  age.secrets.pg-kitchenowl-pw = {
+    file = ../secrets/pg-kitchenowl-pw.age;
+    owner = "postgres";
+    group = "postgres";
+  };
   services.postgresql = {
     enable = true;
     package = pkgs.postgresql_16;
@@ -16,7 +22,7 @@
     '';
 
     # TODO: ideally in auth.nix but that's on another host
-    ensureDatabases = [ "authelia" ];
+    ensureDatabases = [ "authelia" "kitchenowl" ];
     ensureUsers = [
       {
         name = "authelia";
@@ -25,8 +31,19 @@
           login = true;
         };
       }
+      {
+        name = "kitchenowl";
+        ensureDBOwnership = true;
+      }
     ];
   };
+
+  # set user passwords here
+  systemd.services.postgresql-setup.postStart = ''
+    password=$(cat "${config.age.secrets.pg-kitchenowl-pw.path}")
+    ${config.services.postgresql.package}/bin/psql -tA -c "ALTER ROLE kitchenowl WITH PASSWORD '$(cat "${config.age.secrets.pg-kitchenowl-pw.path}")';"
+  '';
+
 
   networking.firewall.allowedTCPPorts = [ 5432 ];
 
