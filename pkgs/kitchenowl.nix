@@ -15,7 +15,8 @@ let
     imageDigest = kitchenowlDigest;
     finalImageName = "kitchenowl";
     finalImageTag = kitchenowlVersion;
-    hash = "sha256-tJ5d5CvIAkc8caWg4qef6h2joCRqnKeD5fJHx/oKUYc=";
+    hash = "sha256-d7qE6kMPkLQqSC9XA30aGRGfvMJsTanzU3CLdZNY9Bc=";
+    #hash = "sha256-tJ5d5CvIAkc8caWg4qef6h2joCRqnKeD5fJHx/oKUYc=";
   };
 in
 
