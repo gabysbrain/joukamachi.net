@@ -132,6 +132,10 @@ with lib;
         image = "kitchenowl:${kitchenowlVersion}";
         imageFile = kitchenowlImage;
 
+        podman.user = "kitchenowl";
+        user = "kitchenowl";
+        extraOptions = [ "--userns=keep-id" ];
+
         ports = [ "${toString cfg.port}:8080" ];
         volumes = [
           "${cfg.dataDir}:/data"
@@ -157,5 +161,16 @@ with lib;
         autoStart = true;
       };
     };
+
+    users.users.kitchenowl = {
+      isSystemUser = true;
+      group = "kitchenowl";
+      autoSubUidGidRange = true;
+      createHome = true;
+      home = cfg.dataDir;
+      linger = true;
+    };
+
+    users.groups.kitchenowl = {};
   };
 }
