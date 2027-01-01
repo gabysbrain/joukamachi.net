@@ -13,12 +13,14 @@
   age.secrets.kitchenowl-secrets = {
     file = ../secrets/kitchenowl-secrets.age;
     owner = "kitchenowl";
-    group = "kitchenowl";
+    group = "1000";
+    mode = "0440";
   };
   age.secrets.pg-kitchenowl-pw = {
     file = ../secrets/pg-kitchenowl-pw.age;
     owner = "kitchenowl";
-    group = "kitchenowl";
+    group = "1000";
+    mode = "0440";
   };
   services.kitchenowl = {
     enable = true;
