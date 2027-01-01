@@ -102,6 +102,7 @@ let
         "email"
         "profile"
       ];
+      endpointAuthMethod = "client_secret_post";
     }
   ];
 in
