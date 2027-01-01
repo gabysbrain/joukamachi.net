@@ -173,5 +173,9 @@ with lib;
     };
 
     users.groups.kitchenowl = {};
+
+    systemd.tmpfiles.rules = [
+      "d ${cfg.dataDir} 0750 kitchenowl kitchenowl -"
+    ];
   };
 }
