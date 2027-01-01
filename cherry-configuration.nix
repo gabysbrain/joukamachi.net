@@ -11,7 +11,7 @@
     ./includes/monitoring.nix
 
     # services to put here
-    ./services/snapplayer.nix
+    ./services/homeorg.nix
   ];
 
   networking.hostName = "cherry";
@@ -22,5 +22,5 @@
   ];
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
-  system.stateVersion = "23.11";
+  system.stateVersion = "26.11";
 }

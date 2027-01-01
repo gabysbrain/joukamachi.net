@@ -89,6 +89,21 @@ let
         "groups"
       ];
     }
+    {
+      clientId = "kitchenowl";
+      clientSecret = "$pbkdf2-sha512$310000$iZcMhZNxYgoWcmbO4w0XYw$i4yFaG8vSPQnwAglo2swXNdJSR4tetFDjqlUBkR7uxx4z.TlaXg2lAX1NL5aujs8S2Sy.2H..i.69st3euLisQ";
+      #pkceChallengeMethod = "S256";
+      redirectUris = [
+        "https://shopping.joukamachi.net/signin/redirect"
+        "kitchenowl:/signin/redirect"
+      ];
+      scopes = [
+        "openid"
+        "email"
+        "profile"
+      ];
+      endpointAuthMethod = "client_secret_post";
+    }
   ];
 in
 {
