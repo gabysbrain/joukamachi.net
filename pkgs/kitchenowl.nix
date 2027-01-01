@@ -133,10 +133,6 @@ with lib;
         image = "kitchenowl:${kitchenowlVersion}";
         imageFile = kitchenowlImage;
 
-        podman.user = "kitchenowl";
-        user = "kitchenowl";
-        extraOptions = [ "--userns=keep-id" ];
-
         ports = [ "${toString cfg.port}:8080" ];
         volumes = [
           "${cfg.dataDir}:/data"
